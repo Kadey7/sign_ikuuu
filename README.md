@@ -41,7 +41,6 @@ Telegram 一键登录的 6 位数字，必须由**已绑定该 ikuuu 账号的 T
 | `tg_login.py` | Telegram 一键登录（生成数字 → userbot 自动发或企微降级 → 轮询确认 → 写回 secret 并推送续期成功通知 → 可选签到） |
 | `tg_session.py` | 一次性生成 Telegram userbot 的 `StringSession` 并写回 Secrets |
 | `cookie_ttl_check.py` | 检查 Cookie 剩余有效期，输出 `need_renew` |
-| `login_solve.py` | 旧版账号密码过极验登录（已勾选 Remember Me，保留备用，主流程不再调用） |
 | `.github/workflows/sign_ikuuu.yml` | 定时签到 + Telegram 续期 + 未完成提醒 |
 | `.github/workflows/tg_renew.yml` | 手动触发 Telegram 登录续期（支持 `tg_token`/`tg_number` 联调参数） |
 | `.github/workflows/tg_session.yml` | 一次性初始化 `TG_SESSION`（两步：`send_code` → `sign_in`） |
