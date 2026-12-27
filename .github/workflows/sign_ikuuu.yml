@@ -102,6 +102,21 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/geetest-captcha-solver
         run: python login_solve.py
 
+      # ── 5. Cookie 临近过期 / 失效且自动续期失败时主动推送提醒 ──
+      - name: Cookie 过期 / 续期失败告警推送
+        if: >-
+          !cancelled()
+          && (steps.proactive_renew.outcome == 'failure'
+              || steps.fallback_login.outcome == 'failure')
+        env:
+          ALERT_TYPE: ${{ steps.fallback_login.outcome == 'failure' && 'expired' || 'near_expiry' }}
+          REMAINING_HOURS: ${{ steps.cookie_ttl.outputs.remaining_hours }}
+          WX_CORPID: ${{ secrets.WX_CORPID }}
+          WX_CORPSECRET: ${{ secrets.WX_CORPSECRET }}
+          WX_AGENTID: ${{ secrets.WX_AGENTID }}
+          SC_SENDKEY: ${{ secrets.SC_SENDKEY }}
+        run: python cookie_ttl_check.py --notify
+
       - name: Upload solve artifacts
         if: always() && (steps.cookie_sign.outcome == 'failure' || inputs.force_login || steps.cookie_ttl.outputs.need_renew == 'true')
         uses: actions/upload-artifact@v4
