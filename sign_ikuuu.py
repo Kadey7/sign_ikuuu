@@ -193,7 +193,10 @@ def handler(event=None, context=None):
     send_wx(f'[ikuuu] 签到结果：\n{final_msg}')
 
     # Server酱：默认仅失败时推送（fail_only），SC_PUSH_LEVEL=all 时无论成败都推送
-    if sc_sendkey and (failed or sc_push_level == 'all'):
+    # 若设置 SC_SUPPRESS_FAIL=1（如 workflow 后续有自动续期兜底），则暂不推送中间失败提醒
+    suppress_fail = os.environ.get('SC_SUPPRESS_FAIL') == '1'
+    should_push_sc = (failed and not suppress_fail) or (not failed and sc_push_level == 'all')
+    if sc_sendkey and should_push_sc:
         title = '❌ [ikuuu] 签到失败提醒' if failed else '✅ [ikuuu] 签到结果'
         send_sc(title, final_msg)
 

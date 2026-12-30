@@ -47,6 +47,8 @@ jobs:
           WX_AGENTID: ${{ secrets.WX_AGENTID }}
           SC_SENDKEY: ${{ secrets.SC_SENDKEY }}
           SC_PUSH_LEVEL: ${{ secrets.SC_PUSH_LEVEL }}
+          # 直连失败会立刻触发 Telegram 自动续期并补签到，避免每天多推一条中间失败告警
+          SC_SUPPRESS_FAIL: '1'
         run: python sign_ikuuu.py
 
       # ── 3. Telegram 一键登录续期 ──

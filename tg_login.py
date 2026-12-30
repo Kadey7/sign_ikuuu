@@ -298,8 +298,7 @@ def main():
             tail = '接下来用新 Cookie 补签到，结果另发。'
         renew_msg = f'[ikuuu] Telegram 登录续期成功：新 Cookie 已写回 secret{ttl_txt}\n{tail}'
         wx_push(renew_msg)
-        if os.environ.get('SC_PUSH_LEVEL', 'fail_only') == 'all':
-            sc_push('✅ [ikuuu] Telegram 登录续期成功', renew_msg)
+        # Server酱不重复推送「续期成功」，仅保留最终签到结果（及失败/降级登录码提醒）
     except Exception as e:
         log(f'续期成功推送异常: {type(e).__name__}: {e}')
     checkin(cookie)
