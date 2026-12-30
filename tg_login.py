@@ -241,7 +241,7 @@ def checkin(cookie_str):
         log('签到结果: ' + msg)
         sign_ikuuu.send_wx('[ikuuu] Telegram 登录续期签到：\n' + msg)
         failed = msg.startswith('❌')
-        if failed or sign_ikuuu.sc_push_level == 'all':
+        if failed or (sign_ikuuu.sc_push_level == 'all' and not sign_ikuuu.is_already_checked_in(msg)):
             title = '❌ [ikuuu] Telegram 登录续期签到失败' if failed else '✅ [ikuuu] Telegram 登录续期签到'
             sign_ikuuu.send_sc(title, msg)
         return not failed
